@@ -1,0 +1,453 @@
+/* ─── Material Icons for Elementor — editor-style.css ───────────────────── */
+
+/* ── Overlay del modal ──────────────────────────────────────────────────── */
+.mie-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 15, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 99998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.mie-overlay.is-open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ── Contenedor principal del modal ─────────────────────────────────────── */
+.mie-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%) scale(0.97);
+    width: min(92vw, 860px);
+    max-height: 82vh;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    overflow: hidden;
+}
+
+.mie-modal.is-open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ── Cabecera del modal ─────────────────────────────────────────────────── */
+.mie-modal__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #eef0f4;
+    flex-shrink: 0;
+}
+
+.mie-modal__title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.mie-modal__search {
+    flex: 1;
+    border: 1.5px solid #e2e5ed;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+    color: #1a1a2e;
+    background: #f8f9fc;
+}
+
+.mie-modal__search:focus {
+    border-color: #5a67f2;
+    background: #fff;
+}
+
+.mie-modal__search::placeholder {
+    color: #9ea5b8;
+}
+
+.mie-modal__close {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #f0f2f7;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.mie-modal__close:hover {
+    background: #e5e7eb;
+    color: #1a1a2e;
+}
+
+/* ── Barra de filtros: variantes y categorías ───────────────────────────── */
+.mie-modal__filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eef0f4;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.mie-filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9ea5b8;
+    margin-right: 2px;
+}
+
+.mie-filter-btn {
+    padding: 5px 12px;
+    border: 1.5px solid #e2e5ed;
+    border-radius: 20px;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.mie-filter-btn:hover {
+    border-color: #5a67f2;
+    color: #5a67f2;
+}
+
+.mie-filter-btn.is-active {
+    background: #5a67f2;
+    border-color: #5a67f2;
+    color: #ffffff;
+}
+
+.mie-filter-separator {
+    width: 1px;
+    height: 20px;
+    background: #e2e5ed;
+    margin: 0 4px;
+}
+
+/* ── Tabs de favoritos / todos ──────────────────────────────────────────── */
+.mie-modal__tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 20px;
+    border-bottom: 1px solid #eef0f4;
+    flex-shrink: 0;
+}
+
+.mie-tab {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 500;
+    color: #9ea5b8;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.mie-tab.is-active {
+    color: #5a67f2;
+    border-bottom-color: #5a67f2;
+}
+
+.mie-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0f4;
+    color: #6b7280;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 5px;
+}
+
+.mie-tab.is-active .mie-tab-count {
+    background: #e8eaff;
+    color: #5a67f2;
+}
+
+/* ── Contenedor del grid con virtual scroll ─────────────────────────────── */
+.mie-modal__body {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    min-height: 0;
+}
+
+.mie-scroll-container {
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
+    padding: 16px 20px;
+    box-sizing: border-box;
+}
+
+.mie-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.mie-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.mie-scroll-container::-webkit-scrollbar-thumb {
+    background: #d1d5de;
+    border-radius: 3px;
+}
+
+/* ── Virtual scroll: contenedor de altura total ─────────────────────────── */
+.mie-virtual-spacer {
+    position: relative;
+    width: 100%;
+}
+
+/* ── Grid de iconos ─────────────────────────────────────────────────────── */
+.mie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 6px;
+    position: absolute;
+    width: 100%;
+    left: 0;
+}
+
+/* ── Item de icono ──────────────────────────────────────────────────────── */
+.mie-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 4px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: transparent;
+    transition: background 0.12s, border-color 0.12s;
+    position: relative;
+    min-width: 0;
+}
+
+.mie-item:hover {
+    background: #f4f5ff;
+    border-color: #c7caff;
+}
+
+.mie-item.is-selected {
+    background: #eef0ff;
+    border-color: #5a67f2;
+}
+
+.mie-item__icon {
+    font-size: 28px;
+    line-height: 1;
+    color: #374151;
+    display: block;
+}
+
+.mie-item.is-selected .mie-item__icon {
+    color: #5a67f2;
+}
+
+.mie-item__label {
+    font-size: 9px;
+    color: #9ea5b8;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ── Botón de favorito en cada item ─────────────────────────────────────── */
+.mie-item__fav {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #d1d5de;
+    font-size: 13px;
+    line-height: 1;
+    transition: opacity 0.12s, color 0.12s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mie-item:hover .mie-item__fav,
+.mie-item__fav.is-fav {
+    opacity: 1;
+}
+
+.mie-item__fav.is-fav {
+    color: #f59e0b;
+}
+
+/* ── Estado vacío / cargando ────────────────────────────────────────────── */
+.mie-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    gap: 12px;
+    color: #9ea5b8;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    text-align: center;
+}
+
+.mie-state__icon {
+    font-size: 40px;
+    color: #d1d5de;
+}
+
+.mie-spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid #eef0f4;
+    border-top-color: #5a67f2;
+    border-radius: 50%;
+    animation: mie-spin 0.6s linear infinite;
+}
+
+@keyframes mie-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Footer del modal: icono seleccionado + botón confirmar ─────────────── */
+.mie-modal__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    border-top: 1px solid #eef0f4;
+    flex-shrink: 0;
+    background: #fafbfc;
+}
+
+.mie-footer__preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.mie-footer__icon-preview {
+    font-size: 28px;
+    color: #5a67f2;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.mie-footer__icon-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a2e;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mie-footer__icon-hint {
+    font-size: 11px;
+    color: #9ea5b8;
+}
+
+.mie-btn-confirm {
+    padding: 9px 20px;
+    background: #5a67f2;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.mie-btn-confirm:hover {
+    background: #4754e0;
+}
+
+.mie-btn-confirm:disabled {
+    background: #c7caff;
+    cursor: not-allowed;
+}
+
+/* ── Contador de resultados ─────────────────────────────────────────────── */
+.mie-results-count {
+    font-size: 11px;
+    color: #9ea5b8;
+    padding: 0 20px 8px;
+    flex-shrink: 0;
+    font-family: -apple-system, sans-serif;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .mie-modal {
+        width: 100vw;
+        max-height: 90vh;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        transform: translateY(0);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .mie-modal.is-open {
+        transform: translateY(0);
+    }
+
+    .mie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    }
+}

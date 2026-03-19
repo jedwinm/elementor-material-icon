@@ -1,51 +1,22 @@
-.mie-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-}
+/* ─── Material Icons for Elementor — style.css ───────────────────────────── */
 
-.mie-modal-content {
-    background: #fff;
-    width: 80%;
-    max-width: 900px;
-    border-radius: 10px;
-    padding: 20px;
-}
-
-.mie-search {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-}
-
-.mie-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    gap: 10px;
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-.mie-item {
-    text-align: center;
-    cursor: pointer;
-    padding: 10px;
-    border-radius: 8px;
-    transition: 0.2s;
-}
-
-.mie-item:hover {
-    background: #f0f0f0;
-}
-
-.mie-item span {
-    font-size: 30px;
+/* Wrapper del icono en el frontend */
+.mie-icon-wrapper {
     display: block;
+    line-height: 1;
+}
+
+.mie-icon-link {
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* El span del icono usa la fuente de Google */
+.mie-icon {
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+    /* font-variation-settings se aplica inline desde PHP/JS */
 }
