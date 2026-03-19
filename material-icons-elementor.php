@@ -103,9 +103,9 @@ function mie_enqueue_editor_assets() {
         true
     );
 
-    // Pasar datos al JS
+    // Pasar datos al JS — api_url apunta al proxy PHP propio para evitar CORS
     wp_localize_script( 'mie-editor-script', 'MIE_DATA', [
-        'api_url'   => 'https://fonts.google.com/metadata/icons?incomplete=1&key=material_symbols',
+        'api_url'   => admin_url( 'admin-ajax.php' ) . '?action=mie_get_icons&nonce=' . wp_create_nonce( 'mie_get_icons' ),
         'nonce'     => wp_create_nonce( 'mie_favorites' ),
         'ajax_url'  => admin_url( 'admin-ajax.php' ),
         'favorites' => mie_get_favorites(),
@@ -161,3 +161,69 @@ function mie_save_favorite() {
     wp_send_json_success( [ 'favorites' => $favorites ] );
 }
 add_action( 'wp_ajax_mie_toggle_favorite', 'mie_save_favorite' );
+
+// ─── PROXY: carga de iconos desde Google (evita CORS en el navegador) ────────
+
+/**
+ * El navegador no puede hacer fetch directo a fonts.google.com por política CORS.
+ * Este endpoint actúa como proxy: WordPress hace la petición server-side (sin CORS)
+ * y devuelve el JSON al JS del editor.
+ *
+ * Resultado se cachea en un transient de WordPress por 24 horas.
+ */
+function mie_proxy_get_icons() {
+    check_ajax_referer( 'mie_get_icons', 'nonce' );
+
+    if ( ! current_user_can( 'edit_posts' ) ) {
+        wp_send_json_error( 'forbidden', 403 );
+    }
+
+    $cache_key = 'mie_icons_v2';
+    $cached    = get_transient( $cache_key );
+
+    if ( $cached !== false ) {
+        wp_send_json_success( $cached );
+    }
+
+    $response = wp_remote_get(
+        'https://fonts.google.com/metadata/icons?incomplete=1&key=material_symbols',
+        [
+            'timeout'    => 15,
+            'user-agent' => 'WordPress/' . get_bloginfo( 'version' ) . '; ' . get_bloginfo( 'url' ),
+        ]
+    );
+
+    if ( is_wp_error( $response ) ) {
+        wp_send_json_error( 'fetch_failed: ' . $response->get_error_message() );
+    }
+
+    $body = wp_remote_retrieve_body( $response );
+    $code = wp_remote_retrieve_response_code( $response );
+
+    if ( $code !== 200 || empty( $body ) ) {
+        wp_send_json_error( 'bad_response: HTTP ' . $code );
+    }
+
+    // Eliminar prefijo de seguridad )]}' que devuelve Google
+    $clean_body = preg_replace( '/^\)\]\}\'/', '', trim( $body ) );
+    $data       = json_decode( $clean_body, true );
+
+    if ( json_last_error() !== JSON_ERROR_NONE || empty( $data['icons'] ) ) {
+        wp_send_json_error( 'json_parse_failed' );
+    }
+
+    // Normalizar solo los campos necesarios
+    $icons = array_map( function ( $icon ) {
+        return [
+            'name'       => sanitize_key( $icon['name'] ),
+            'categories' => array_map( 'sanitize_text_field', $icon['categories'] ?? [] ),
+            'tags'       => array_map( 'sanitize_text_field', $icon['tags'] ?? [] ),
+        ];
+    }, $data['icons'] );
+
+    // Cachear 24 horas en transient de WordPress
+    set_transient( $cache_key, $icons, DAY_IN_SECONDS );
+
+    wp_send_json_success( $icons );
+}
+add_action( 'wp_ajax_mie_get_icons', 'mie_proxy_get_icons' );

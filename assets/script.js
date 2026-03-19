@@ -88,9 +88,9 @@
         $('body').append(overlay).append(modal);
     }
 
-    /* ── Cargar iconos desde la API de Google (con caché localStorage) ────── */
+    /* ── Cargar iconos via proxy PHP (evita CORS) con caché localStorage ───── */
     async function loadIcons() {
-        // Intentar caché
+        // 1. Intentar caché local primero (evita petición si ya tenemos datos recientes)
         try {
             const cached = localStorage.getItem(CACHE_KEY);
             if (cached) {
@@ -103,25 +103,24 @@
             }
         } catch (_) {}
 
-        // Fetch a la API pública de Google Fonts
-        // La API devuelve un JSON con prefijo )]}' que hay que eliminar
+        // 2. Pedir los iconos al proxy PHP de WordPress.
+        //    El navegador no puede hacer fetch directo a fonts.google.com (CORS),
+        //    pero WordPress sí puede hacerlo server-side sin restricciones.
         try {
-            const res = await fetch('https://fonts.google.com/metadata/icons?incomplete=1&key=material_symbols');
-            const text = await res.text();
-            // Eliminar el prefijo de seguridad )]}'\n
-            const json = JSON.parse(text.replace(/^\)\]\}'/, '').trim());
+            const res = await fetch(MIE_DATA.api_url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
 
-            // El array de iconos está en json.icons
-            state.allIcons = (json.icons || []).map(icon => ({
-                name:       icon.name,
-                categories: icon.categories || [],
-                tags:       icon.tags || [],
-            }));
+            const json = await res.json();
+            if (!json.success || !Array.isArray(json.data)) {
+                throw new Error('Respuesta inesperada del proxy');
+            }
 
-            // Guardar en caché
+            state.allIcons = json.data; // ya normalizados y sanitizados por PHP
+
+            // 3. Guardar en caché localStorage por 24 h
             try {
                 localStorage.setItem(CACHE_KEY, JSON.stringify({
-                    ts: Date.now(),
+                    ts:   Date.now(),
                     data: state.allIcons,
                 }));
             } catch (_) {}
@@ -129,8 +128,8 @@
             onIconsLoaded();
 
         } catch (err) {
-            console.warn('[MIE] Error cargando API de Google:', err);
-            showState('error', '⚠️ No se pudieron cargar los iconos. Verifica tu conexión.');
+            console.warn('[MIE] Error cargando iconos via proxy:', err);
+            showState('error', '⚠️ No se pudieron cargar los iconos. Revisa la consola para más detalles.');
         }
     }
 
