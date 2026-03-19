@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Material Icons for Elementor
  * Description: Widget de Material Icons (Google Material Symbols) para Elementor con selector visual, variantes y favoritos.
- * Version: 2.1
+ * Version: 2.1.1
  * Author: @Yolehagolaweb
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -105,7 +105,7 @@ function mie_enqueue_editor_assets() {
 
     // Pasar datos al JS — api_url apunta al proxy PHP propio para evitar CORS
     wp_localize_script( 'mie-editor-script', 'MIE_DATA', [
-        'api_url'   => admin_url( 'admin-ajax.php' ) . '?action=mie_get_icons&nonce=' . wp_create_nonce( 'mie_get_icons' ),
+        'api_url'   => MIE_URL . 'data/icons.json?ver=' . MIE_VERSION,
         'nonce'     => wp_create_nonce( 'mie_favorites' ),
         'ajax_url'  => admin_url( 'admin-ajax.php' ),
         'favorites' => mie_get_favorites(),

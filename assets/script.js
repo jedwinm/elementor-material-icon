@@ -103,19 +103,17 @@
             }
         } catch (_) {}
 
-        // 2. Pedir los iconos al proxy PHP de WordPress.
-        //    El navegador no puede hacer fetch directo a fonts.google.com (CORS),
-        //    pero WordPress sí puede hacerlo server-side sin restricciones.
+        // 2. Cargar el JSON local del plugin (sin restricciones CORS,
+        //    sin depender de APIs externas).
         try {
             const res = await fetch(MIE_DATA.api_url);
             if (!res.ok) throw new Error('HTTP ' + res.status);
 
-            const json = await res.json();
-            if (!json.success || !Array.isArray(json.data)) {
-                throw new Error('Respuesta inesperada del proxy');
-            }
+            const data = await res.json();
+            const icons = Array.isArray(data) ? data : (data.data || []);
+            if (!icons.length) throw new Error('JSON vacío');
 
-            state.allIcons = json.data; // ya normalizados y sanitizados por PHP
+            state.allIcons = icons;
 
             // 3. Guardar en caché localStorage por 24 h
             try {
