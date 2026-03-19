@@ -4,11 +4,11 @@ if (!defined('ABSPATH')) exit;
 class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
 
     public function get_name() {
-        return 'material_icons';
+        return 'mie_material_icons';
     }
 
     public function get_title() {
-        return 'Material Icons';
+        return 'Material Icons Pro';
     }
 
     public function get_icon() {
@@ -16,7 +16,7 @@ class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return ['basic'];
+        return ['mie-category'];
     }
 
     protected function register_controls() {
@@ -32,9 +32,19 @@ class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'icon_name',
             [
-                'label' => 'Nombre del icono',
+                'label' => 'Seleccionar Icono',
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'default' => 'coffee',
+                'description' => 'Haz clic en el botón para abrir el selector',
+            ]
+        );
+
+        $this->add_control(
+            'open_picker',
+            [
+                'type' => \Elementor\Controls_Manager::BUTTON,
+                'text' => 'Abrir Librería',
+                'event' => 'mie_open_picker',
             ]
         );
 
@@ -44,14 +54,9 @@ class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
                 'label' => 'Tamaño',
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'range' => [
-                    'px' => [
-                        'min' => 12,
-                        'max' => 200,
-                    ],
+                    'px' => ['min' => 12, 'max' => 200],
                 ],
-                'default' => [
-                    'size' => 40,
-                ],
+                'default' => ['size' => 40],
             ]
         );
 
@@ -60,7 +65,7 @@ class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
             [
                 'label' => 'Color',
                 'type' => \Elementor\Controls_Manager::COLOR,
-                'default' => '#000000',
+                'default' => '#000',
             ]
         );
 
@@ -71,14 +76,10 @@ class MIE_Material_Icons_Widget extends \Elementor\Widget_Base {
 
         $settings = $this->get_settings_for_display();
 
-        $icon = $settings['icon_name'];
-        $size = $settings['icon_size']['size'];
-        $color = $settings['icon_color'];
-
-        echo "<span 
-                class='material-symbols-outlined'
-                style='font-size: {$size}px; color: {$color};'>
-                {$icon}
+        echo "<span class='material-symbols-outlined mie-icon'
+                style='font-size: {$settings['icon_size']['size']}px;
+                       color: {$settings['icon_color']}'>
+                {$settings['icon_name']}
               </span>";
     }
 }
