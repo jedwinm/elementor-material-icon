@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Material Icons for Elementor
  * Description: Widget de Material Icons (Google Material Symbols) para Elementor con selector visual, variantes y favoritos.
- * Version: 2.0
+ * Version: 2.1
  * Author: @Yolehagolaweb
  * Requires at least: 5.8
  * Requires PHP: 7.4
